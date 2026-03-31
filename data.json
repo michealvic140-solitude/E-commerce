@@ -1,0 +1,46 @@
+{
+  "nextId": 200,
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "michaelvictor0014",
+      "password": "Goodynessy1",
+      "isAdmin": true,
+      "role": "Admin",
+      "status": "Active",
+      "phone": "",
+      "address": "",
+      "dob": "",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "products": [
+    { "id": 2, "name": "Luxury Gold Watch", "price": 85000, "desc": "18K Gold plated automatic movement", "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80", "category": "watches", "shipping": true, "visible": true },
+    { "id": 3, "name": "Designer Leather Bag", "price": 45000, "desc": "Genuine Italian leather", "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80", "category": "bags", "shipping": true, "visible": true },
+    { "id": 4, "name": "Diamond Necklace", "price": 125000, "desc": "Certified VS1 diamonds", "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80", "category": "jewelry", "shipping": true, "visible": true },
+    { "id": 5, "name": "Premium Sunglasses", "price": 25000, "desc": "UV400 polarized lenses", "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80", "category": "accessories", "shipping": true, "visible": true }
+  ],
+  "orders": [],
+  "resetRequests": [],
+  "chats": [],
+  "negotiations": [],
+  "announcements": [
+    {
+      "id": 1,
+      "title": "Welcome to The Rejoice Collection",
+      "content": "Discover our exclusive luxury items. Free shipping on orders above ₦50,000!",
+      "tag": "ANNOUNCEMENT",
+      "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "bank": "First Bank of Nigeria",
+    "accountName": "THE REJOICE COLLECTION LTD",
+    "account": "0123456789",
+    "banner": "ELEGANT AND LUXURY COLLECTION 2026 | Free shipping on orders Above ₦50,000"
+  }
+}

@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE REJOICE COLLECTION | Luxury Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Times+New Roman:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * { 
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+        
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #B8941F;
+            --brown: #8B4513;
+            --pink: #FF69B4;
+            --dark: #0a0a0a;
+            --card: #141414;
+            --amazon-blue: #232f3e;
+            --amazon-orange: #ff9900;
+        }
+        
+        body { 
+            background: #f3f3f3; 
+            color: #0f1111;
+        }
+        
+        /* Amazon-style Header */
+        .amazon-header {
+            background: #131921;
+            color: white;
+        }
+        
+        .amazon-nav {
+            background: #232f3e;
+            color: white;
+        }
+        
+        /* Animated Banner */
+        .animated-banner {
+            background: linear-gradient(90deg, #ff006e 0%, #ff4d6d 25%, #ff8fa3 50%, #ff4d6d 75%, #ff006e 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        /* Amazon-style Cards */
+        .amazon-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+        
+        .dark-card {
+            background: white;
+            border: 1px solid #d5d9d9;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        /* Amazon Buttons */
+        .btn-amazon {
+            background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+            border: 1px solid #a88734;
+            color: #111;
+            border-radius: 3px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        
+        .btn-amazon:hover {
+            background: linear-gradient(to bottom, #f5d78e, #eeb933);
+        }
+        
+        .btn-amazon-dark {
+            background: linear-gradient(to bottom, #f6c88f, #ed9220);
+            border: 1px solid #ca7c1b;
+            color: #111;
+            border-radius: 3px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-sidebar {
+            background: #232f3e;
+            min-height: calc(100vh - 60px);
+        }
+        
+        .admin-nav-item {
+            color: #fff;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .admin-nav-item:hover, .admin-nav-item.active {
+            background: #37475a;
+            border-left-color: #ff9900;
+        }
+        
+        /* Dashboard Cards */
+        .kpi-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #ff9900;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Chat Interface */
+        .chat-container {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #d5d9d9;
+        }
+        
+        .chat-message {
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+        
+        .chat-message.user {
+            background: #232f3e;
+            color: white;
+            margin-left: auto;
+        }
+        
+        .chat-message.admin {
+            background: #f3f3f3;
+            border: 1px solid #ddd;
+        }
+        
+        /* Tables */
+        .amazon-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .amazon-table th {
+            background: #f3f3f3;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            font-weight: 700;
+        }
+        
+        .amazon-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .amazon-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-approved { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        
+        /* Announcement Tags */
+        .tag-promotional { background: #e3f2fd; color: #1976d2; border: 1px solid #bbdefb; }
+        .tag-security { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+        .tag-announcement { background: #f3e5f5; color: #7b1fa2; border: 1px solid #e1bee7; }
+        .tag-promo { background: #fff3e0; color: #ef6c00; border: 1px solid #ffe0b2; }
+        .tag-bonanza { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        
+        /* Alerts */
+        .alert-red {
+            background: #fff3f3;
+            border: 1px solid #ffc1c1;
+            color: #c40000;
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        .alert-yellow {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            color: #f57f17;
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        /* Page Sections */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* RC Logo */
+        .logo-r { color: #D4AF37; }
+        .logo-c { color: #FF69B4; }
+        
+        /* Security Questions */
+        .security-question {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        /* Temp Password Countdown */
+        .countdown-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        /* Announcement Cards */
+        .announcement-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .announcement-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .announcement-card.promotional { border-left-color: #1976d2; }
+        .announcement-card.security { border-left-color: #c62828; }
+        .announcement-card.announcement { border-left-color: #7b1fa2; }
+        .announcement-card.promo { border-left-color: #ef6c00; }
+        .announcement-card.bonanza { border-left-color: #2e7d32; }
+
+        /* Home Announcement Grid */
+        .announcement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Animated Banner -->
+    <div id="top-banner" class="animated-banner text-sm md:text-base flex items-center justify-center gap-2 cursor-pointer" onclick="if(store.currentUser?.isAdmin) admin.editBanner()">
+        <i class="fas fa-crown"></i>
+        <span id="banner-text">ELEGANT AND LUXURY COLLECTION 2026 | Free shipping on orders Above ₦50,000</span>
+    </div>
+
+    <!-- Amazon-style Header -->
+    <header class="amazon-header px-4 py-3 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center gap-4">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="router.navigate('home')">
+                <div class="text-3xl font-bold">
+                    <span class="logo-r">R</span><span class="logo-c">C</span>
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="text-white font-bold text-lg leading-tight">THE REJOICE</h1>
+                    <p class="text-gray-400 text-xs">COLLECTION</p>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="flex-1 max-w-2xl">
+                <div class="flex">
+                    <select class="bg-gray-100 text-gray-700 px-3 py-2 rounded-l-md border-r border-gray-300 text-sm outline-none">
+                        <option>All</option>
+                        <option>Watches</option>
+                        <option>Bags</option>
+                        <option>Jewelry</option>
+                    </select>
+                    <input type="text" id="search-input" placeholder="Search for luxury items..." class="flex-1 px-4 py-2 text-gray-800 outline-none" onkeyup="shop.search(this.value)">
+                    <button class="bg-[#febd69] hover:bg-[#f3a847] px-5 py-2 rounded-r-md text-gray-800">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-6 text-white">
+                <div class="cursor-pointer hover:text-[#febd69]" onclick="router.navigate('dashboard')">
+                    <div class="text-xs">Hello, <span id="header-greeting">sign in</span></div>
+                    <div class="text-sm font-bold">Account & Lists</div>
+                </div>
+                
+                <div class="cursor-pointer hover:text-[#febd69]" onclick="router.navigate('dashboard')">
+                    <div class="text-xs">Returns</div>
+                    <div class="text-sm font-bold">& Orders</div>
+                </div>
+                
+                <div class="cursor-pointer hover:text-[#febd69] relative" onclick="router.navigate('cart')">
+                    <i class="fas fa-shopping-cart text-2xl"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-2 bg-[#f08804] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    <div class="text-xs font-bold mt-1">Cart</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Nav -->
+    <nav class="amazon-nav px-4 py-2 text-white text-sm">
+        <div class="max-w-7xl mx-auto flex items-center gap-6 overflow-x-auto no-scrollbar">
+            <button class="flex items-center gap-1 hover:text-[#febd69]" onclick="ui.toggleMobileMenu()">
+                <i class="fas fa-bars"></i> All
+            </button>
+            <button class="hover:text-[#febd69] whitespace-nowrap" onclick="shop.filter('watches')">Watches</button>
+            <button class="hover:text-[#febd69] whitespace-nowrap" onclick="shop.filter('bags')">Bags</button>
+            <button class="hover:text-[#febd69] whitespace-nowrap" onclick="shop.filter('jewelry')">Jewelry</button>
+            <button class="hover:text-[#febd69] whitespace-nowrap" onclick="shop.filter('shoes')">Shoes</button>
+            <button class="hover:text-[#febd69] whitespace-nowrap" onclick="shop.filter('accessories')">Accessories</button>
+            <div class="flex-1"></div>
+            <span class="text-[#febd69] font-bold">ELEGANT AND LUXURY COLLECTION 2026</span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-50 transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-white font-bold text-xl">Menu</h2>
+                <button onclick="ui.toggleMobileMenu()" class="text-white text-2xl"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="mobile-menu-items" class="space-y-4 text-white">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="relative rounded-lg overflow-hidden mb-6 h-64 md:h-96 bg-gray-800">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80" class="w-full h-full object-cover opacity-70">
+                <div class="absolute inset-0 flex flex-col justify-center px-8 md:px-16">
+                    <span class="text-[#febd69] font-bold text-lg mb-2">ELEGANT AND LUXURY COLLECTION 2026</span>
+                    <h2 class="text-white text-3xl md:text-5xl font-bold mb-4">Luxury Redefined</h2>
+                    <p class="text-gray-200 text-lg mb-6 max-w-md">Discover exclusive items curated for the distinguished few. Up to 40% off this week.</p>
+                    <button onclick="router.navigate('shop')" class="btn-amazon-dark w-fit px-8 py-3 text-lg">Shop Now</button>
+                </div>
+            </div>
+
+            <!-- Announcements & Advertisements Section -->
+            <div id="announcements-section" class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fas fa-bullhorn text-[#ff9900]"></i> Announcements & Promotions
+                    </h3>
+                    <button onclick="router.navigate('shop')" class="text-blue-600 hover:underline text-sm">View All</button>
+                </div>
+                <div id="announcements-grid" class="announcement-grid">
+                    <!-- Announcements injected via JS -->
+                </div>
+            </div>
+
+            <!-- Featured Section -->
+            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-fire text-[#ff9900]"></i> Featured Items
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="featured-products">
+                    <!-- Featured products injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP VIEW -->
+        <section id="view-shop" class="page-section">
+            <div class="bg-white p-4 rounded-lg shadow-sm mb-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-bold">All Products</h2>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span>Sort by:</span>
+                        <select id="sort-select" onchange="shop.sort(this.value)" class="bg-gray-100 border border-gray-300 rounded px-3 py-1 outline-none">
+                            <option value="recommended">Recommended</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="shop-products">
+                <!-- Products injected -->
+            </div>
+
+            <div id="empty-shop" class="hidden text-center py-20 bg-white rounded-lg">
+                <i class="fas fa-box-open text-6xl text-gray-400 mb-4"></i>
+                <p class="text-gray-500">No products available</p>
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAIL VIEW -->
+        <section id="view-product" class="page-section">
+            <div id="product-detail" class="grid md:grid-cols-2 gap-6 bg-white p-6 rounded-lg shadow-sm">
+                <!-- Product detail injected -->
+            </div>
+        </section>
+
+        <!-- CART VIEW -->
+        <section id="view-cart" class="page-section">
+            <h2 class="text-2xl font-bold mb-6">Shopping Cart</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4" id="cart-items">
+                    <!-- Items injected -->
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white p-6 rounded-lg shadow-sm sticky top-24">
+                        <h3 class="font-bold text-lg mb-4">Order Summary</h3>
+                        
+                        <div class="space-y-2 text-sm mb-4">
+                            <div class="flex justify-between">
+                                <span>Subtotal</span>
+                                <span id="cart-subtotal" class="font-bold">₦0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Shipping</span>
+                                <span id="cart-shipping" class="font-bold">₦2,000</span>
+                            </div>
+                            <div class="border-t pt-2 flex justify-between text-lg font-bold">
+                                <span>Total</span>
+                                <span id="cart-total" class="text-[#b12704]">₦0</span>
+                            </div>
+                        </div>
+
+                        <button onclick="cart.proceedToCheckout()" class="btn-amazon w-full py-3 text-base mb-3">
+                            Proceed to Checkout
+                        </button>
+                        
+                        <button onclick="router.navigate('shop')" class="w-full py-2 text-sm text-blue-600 hover:underline">
+                            Continue Shopping
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cart-empty" class="hidden text-center py-20 bg-white rounded-lg">
+                <i class="fas fa-shopping-basket text-6xl text-gray-400 mb-4"></i>
+                <h3 class="font-bold text-lg mb-2">Your cart is empty</h3>
+                <button onclick="router.navigate('shop')" class="btn-amazon mt-4 px-8 py-2">Start Shopping</button>
+            </div>
+        </section>
+
+        <!-- CHECKOUT VIEW -->
+        <section id="view-checkout" class="page-section">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <h2 class="text-2xl font-bold mb-6">Checkout</h2>
+                    
+                    <div class="bg-[#f3f3f3] p-4 rounded mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600">Order ID</span>
+                            <span id="checkout-order-id" class="font-mono font-bold">ORD-XXXXXX</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600">Amount to Pay</span>
+                            <span id="checkout-amount" class="text-2xl font-bold text-[#b12704]">₦0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Shipping Address</span>
+                            <span id="checkout-address" class="text-right max-w-[200px] truncate">${store.currentUser?.address || 'Not set'}</span>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-[#febd69] bg-[#fff8e1] p-5 rounded mb-6">
+                        <h4 class="font-bold mb-3 text-[#b12704]">Bank Transfer Details</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Bank Name:</span>
+                                <span id="bank-name" class="font-medium">First Bank of Nigeria</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Account Number:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="account-number" class="font-bold text-lg">0123456789</span>
+                                    <button onclick="ui.copyToClipboard()" class="text-xs bg-[#febd69] px-2 py-1 rounded">Copy</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Account Name:</span>
+                                <span>THE REJOICE COLLECTION LTD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold mb-2">Upload Payment Receipt</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded p-6 text-center cursor-pointer hover:border-[#febd69]" onclick="document.getElementById('payment-file').click()">
+                            <input type="file" id="payment-file" class="hidden" accept="image/*" onchange="checkout.handleFile(this)">
+                            <div id="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-500 text-sm">Click to upload proof of payment</p>
+                            </div>
+                            <img id="upload-preview" class="hidden max-h-32 mx-auto rounded">
+                        </div>
+                    </div>
+
+                    <button onclick="checkout.confirm()" class="btn-amazon-dark w-full py-4 text-lg font-bold">
+                        <i class="fas fa-check-circle mr-2"></i> I've Made Payment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN VIEW -->
+        <section id="view-login" class="page-section">
+            <div class="max-w-md mx-auto pt-10">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl font-bold mb-2">
+                            <span class="logo-r">R</span><span class="logo-c">C</span>
+                        </div>
+                        <h2 class="text-2xl font-bold">Sign In</h2>
+                    </div>
+
+                    <form onsubmit="auth.login(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Email</label>
+                            <input type="text" name="email" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#febd69] focus:ring-1 focus:ring-[#febd69]" placeholder="Enter email or username">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">Password</label>
+                            <input type="password" name="password" required class="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#febd69] focus:ring-1 focus:ring-[#febd69]">
+                        </div>
+                        <button type="submit" class="btn-amazon w-full py-3 font-bold">Sign In</button>
+                    </form>
+
+                    <div class="mt-4 text-center text-sm">
+                        <button onclick="router.navigate('forgot')" class="text-blue-600 hover:underline">Forgot your password?</button>
+                        <div class="mt-4 pt-4 border-t">
+                            <span class="text-gray-600">New to The Rejoice Collection? </span>
+                            <button onclick="router.navigate('register')" class="text-blue-600 hover:underline font-bold">Create account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORGOT PASSWORD VIEW -->
+        <section id="view-forgot" class="page-section">
+            <div class="max-w-md mx-auto pt-10">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-center">Password Assistance</h2>
+                    
+                    <div id="forgot-step-1">
+                        <p class="text-gray-600 mb-6 text-center">Enter your email to reset your password. Admin approval required.</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">Email</label>
+                                <input type="email" id="forgot-email" class="w-full border border-gray-300 rounded px-3 py-2 outline-none">
+                            </div>
+                            <button onclick="auth.checkEmailForReset()" class="btn-amazon w-full py-3 font-bold">Continue</button>
+                        </div>
+                    </div>
+
+                    <div id="forgot-step-security" class="hidden">
+                        <div class="alert-yellow mb-4">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Answer all security questions correctly to proceed
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="security-question">
+                                <label class="block text-sm font-bold mb-2">1. What's your email?</label>
+                                <input type="email" id="sec-email" class="w-full border border-gray-300 rounded px-3 py-2">
+                            </div>
+                            <div class="security-question">
+                                <label class="block text-sm font-bold mb-2">2. What's your date of birth? (DD/MM/YYYY)</label>
+                                <input type="text" id="sec-dob" placeholder="DD/MM/YYYY" class="w-full border border-gray-300 rounded px-3 py-2">
+                            </div>
+                            <div class="security-question">
+                                <label class="block text-sm font-bold mb-2">3. What's your phone number?</label>
+                                <input type="tel" id="sec-phone" class="w-full border border-gray-300 rounded px-3 py-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Enter unique code sent to you via email</label>
+                                <input type="text" id="sec-code" placeholder="Enter code" class="w-full border border-gray-300 rounded px-3 py-2">
+                            </div>
+                            <button onclick="auth.verifySecurityQuestions()" class="btn-amazon w-full py-3 font-bold">Verify & Reset Password</button>
+                        </div>
+                    </div>
+
+                    <div id="forgot-step-2" class="hidden text-center">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Request Submitted!</h3>
+                        <p class="text-gray-600 mb-4">Your password reset request has been sent to admin for approval. You will receive a unique code via email once approved.</p>
+                        <button onclick="router.navigate('login')" class="text-blue-600 hover:underline">Return to Login</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTER VIEW -->
+        <section id="view-register" class="page-section">
+            <div class="max-w-md mx-auto pt-6 pb-20">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-6 text-center">Create Account</h2>
+                    
+                    <form onsubmit="auth.register(event)" class="space-y-4">
+                        <input type="text" name="fullname" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Full Name">
+                        <input type="email" name="email" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Email">
+                        <input type="date" name="dob" required class="w-full border border-gray-300 rounded px-3 py-2 text-gray-600">
+                        <input type="text" name="address" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Home Address">
+                        <input type="tel" name="phone" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Phone Number">
+                        <input type="password" name="password" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Password">
+                        <button type="submit" class="btn-amazon w-full py-3 font-bold">Create Account</button>
+                    </form>
+
+                    <div class="mt-4 text-center text-sm">
+                        <span class="text-gray-600">Already have an account? </span>
+                        <button onclick="router.navigate('login')" class="text-blue-600 hover:underline font-bold">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORCE PASSWORD CHANGE -->
+        <section id="view-force-reset" class="page-section">
+            <div class="max-w-md mx-auto pt-10">
+                <div class="bg-white p-8 rounded-lg shadow-sm border-2 border-[#febd69]">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold">Create New Password</h2>
+                        <p class="text-gray-600 mt-2">Your temporary password expires in:</p>
+                        <div id="temp-password-countdown" class="countdown-box mt-4">20:00</div>
+                    </div>
+
+                    <form onsubmit="auth.forcePasswordChange(event)" class="space-y-4">
+                        <input type="password" id="force-old" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Temporary Password">
+                        <input type="password" id="force-new" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="New Password">
+                        <input type="password" id="force-confirm" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Confirm New Password">
+                        <button type="submit" class="btn-amazon-dark w-full py-3 font-bold">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER/ADMIN DASHBOARD -->
+        <section id="view-dashboard" class="page-section">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Sidebar -->
+                <div class="lg:w-64 flex-shrink-0">
+                    <div class="bg-white rounded-lg shadow-sm p-4 mb-4">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#FF69B4] flex items-center justify-center text-white font-bold text-xl" id="user-avatar">
+                                👤
+                            </div>
+                            <div>
+                                <h3 id="user-name" class="font-bold">User</h3>
+                                <span id="user-role" class="text-xs bg-[#febd69] px-2 py-1 rounded">Regular</span>
+                            </div>
+                        </div>
+                        
+                        <div id="admin-access-section" class="hidden border-t pt-4 mt-4">
+                            <div class="alert-yellow mb-3 text-xs">
+                                <i class="fas fa-shield-alt mr-1"></i> Admin privileges detected
+                            </div>
+                            <button onclick="admin.showPasskeyModal()" class="w-full bg-[#232f3e] text-white py-2 rounded text-sm font-bold hover:bg-[#37475a]">
+                                <i class="fas fa-lock mr-1"></i> Enter Admin Passkey
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <button onclick="user.switchTab('orders')" class="w-full text-left px-4 py-3 hover:bg-gray-100 border-l-4 border-[#febd69] font-bold bg-gray-50" id="nav-orders">
+                            <i class="fas fa-shopping-bag mr-2"></i> Your Orders
+                        </button>
+                        <button onclick="user.switchTab('security')" class="w-full text-left px-4 py-3 hover:bg-gray-100 border-l-4 border-transparent" id="nav-security">
+                            <i class="fas fa-shield-alt mr-2"></i> Login & Security
+                        </button>
+                        <button onclick="user.switchTab('addresses')" class="w-full text-left px-4 py-3 hover:bg-gray-100 border-l-4 border-transparent" id="nav-addresses">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Your Addresses
+                        </button>
+                        <button onclick="user.switchTab('support')" class="w-full text-left px-4 py-3 hover:bg-gray-100 border-l-4 border-transparent" id="nav-support">
+                            <i class="fas fa-headset mr-2"></i> Customer Service
+                        </button>
+                        <button onclick="auth.logout()" class="w-full text-left px-4 py-3 hover:bg-gray-100 text-red-600 border-l-4 border-transparent">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="flex-1">
+                    <!-- Orders Tab -->
+                    <div id="tab-orders" class="dash-tab">
+                        <h2 class="text-2xl font-bold mb-4">Your Orders</h2>
+                        <div id="orders-list" class="space-y-4">
+                            <!-- Orders injected -->
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div id="tab-security" class="dash-tab hidden">
+                        <h2 class="text-2xl font-bold mb-4">Login & Security</h2>
+                        <div class="bg-white rounded-lg shadow-sm p-6 max-w-md">
+                            <form onsubmit="user.changePassword(event)" class="space-y-4">
+                                <input type="password" placeholder="Current Password" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                <input type="password" placeholder="New Password" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                <input type="password" placeholder="Confirm New Password" required class="w-full border border-gray-300 rounded px-3 py-2">
+                                <button type="submit" class="btn-amazon w-full py-3 font-bold">Update Password</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Tab -->
+                    <div id="tab-addresses" class="dash-tab hidden">
+                        <h2 class="text-2xl font-bold mb-4">Your Addresses</h2>
+                        <div class="bg-white rounded-lg shadow-sm p-6 max-w-md">
+                            <form onsubmit="user.saveProfile(event)" class="space-y-4">
+                                <input type="text" id="edit-name" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Full Name">
+                                <input type="tel" id="edit-phone" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Phone">
+                                <textarea id="edit-address" rows="3" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Address"></textarea>
+                                <button type="submit" class="btn-amazon w-full py-3 font-bold">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Support Tab -->
+                    <div id="tab-support" class="dash-tab hidden">
+                        <h2 class="text-2xl font-bold mb-4">Customer Service</h2>
+                        <div class="chat-container h-[500px] flex flex-col">
+                            <div class="bg-[#232f3e] text-white p-4 rounded-t-lg flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-bold">Support Team</h4>
+                                    <p class="text-xs text-gray-300">We typically reply in minutes</p>
+                                </div>
+                                <span class="bg-green-500 text-xs px-2 py-1 rounded">Online</span>
+                            </div>
+                            
+                            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 bg-gray-50">
+                                <!-- Messages injected -->
+                            </div>
+                            
+                            <div class="p-4 border-t">
+                                <form onsubmit="user.sendMessage(event)" class="flex gap-2">
+                                    <input type="text" id="chat-input" placeholder="Type your message..." class="flex-1 border border-gray-300 rounded px-4 py-2 outline-none focus:border-[#febd69]">
+                                    <button type="submit" class="btn-amazon px-6 py-2">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN DASHBOARD (Hidden until passkey entered) -->
+                    <div id="admin-dashboard" class="hidden">
+                        <!-- Admin Header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="bg-[#232f3e] text-white px-3 py-1 rounded text-sm font-bold">
+                                    <i class="fas fa-shield-alt mr-1"></i> ADMIN MODE
+                                </span>
+                                <h2 class="text-2xl font-bold mt-2">Admin Dashboard</h2>
+                            </div>
+                            <button onclick="admin.exitAdmin()" class="text-gray-600 hover:text-gray-800">
+                                <i class="fas fa-sign-out-alt mr-1"></i> Exit Admin
+                            </button>
+                        </div>
+
+                        <!-- KPI Cards -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="kpi-card">
+                                <div class="text-gray-500 text-sm">Total Users</div>
+                                <div id="stat-users" class="text-3xl font-bold">0</div>
+                            </div>
+                            <div class="kpi-card border-l-blue-500">
+                                <div class="text-gray-500 text-sm">Total Orders</div>
+                                <div id="stat-orders" class="text-3xl font-bold">0</div>
+                            </div>
+                            <div class="kpi-card border-l-green-500">
+                                <div class="text-gray-500 text-sm">Revenue</div>
+                                <div id="stat-revenue" class="text-3xl font-bold text-[#b12704]">₦0</div>
+                            </div>
+                            <div class="kpi-card border-l-red-500">
+                                <div class="text-gray-500 text-sm">Pending Actions</div>
+                                <div id="stat-pending" class="text-3xl font-bold text-red-600">0</div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Tabs -->
+                        <div class="bg-white rounded-lg shadow-sm mb-6">
+                            <div class="flex overflow-x-auto border-b">
+                                <button onclick="admin.switchTab('overview')" class="admin-tab-btn px-6 py-3 font-bold text-[#febd69] border-b-2 border-[#febd69]" data-tab="overview">Overview</button>
+                                <button onclick="admin.switchTab('users')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="users">Users</button>
+                                <button onclick="admin.switchTab('orders')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="orders">Orders</button>
+                                <button onclick="admin.switchTab('products')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="products">Products</button>
+                                <button onclick="admin.switchTab('announcements')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="announcements">
+                                    <i class="fas fa-bullhorn mr-1"></i> Ads & Announcements
+                                </button>
+                                <button onclick="admin.switchTab('negotiations')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="negotiations">Negotiations</button>
+                                <button onclick="admin.switchTab('resets')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="resets">Password Resets</button>
+                                <button onclick="admin.switchTab('support')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="support">Support Chat</button>
+                                <button onclick="admin.switchTab('settings')" class="admin-tab-btn px-6 py-3 font-bold text-gray-600 hover:text-[#febd69]" data-tab="settings">Settings</button>
+                            </div>
+
+                            <!-- Admin Content -->
+                            <div class="p-6">
+                                <!-- Overview -->
+                                <div id="admin-tab-overview" class="admin-tab-content">
+                                    <canvas id="revenueChart" height="100"></canvas>
+                                </div>
+
+                                <!-- Users -->
+                                <div id="admin-tab-users" class="admin-tab-content hidden">
+                                    <div class="overflow-x-auto">
+                                        <table class="amazon-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>User</th>
+                                                    <th>Role</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-users-list"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Orders -->
+                                <div id="admin-tab-orders" class="admin-tab-content hidden">
+                                    <div class="overflow-x-auto">
+                                        <table class="amazon-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Order ID</th>
+                                                    <th>Customer</th>
+                                                    <th>Amount</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-orders-list"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Products -->
+                                <div id="admin-tab-products" class="admin-tab-content hidden">
+                                    <button onclick="admin.openProductModal()" class="btn-amazon mb-4">
+                                        <i class="fas fa-plus mr-1"></i> Add Product
+                                    </button>
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="admin-products-grid"></div>
+                                </div>
+
+                                <!-- Announcements & Advertisements -->
+                                <div id="admin-tab-announcements" class="admin-tab-content hidden">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h3 class="text-lg font-bold">Manage Announcements & Advertisements</h3>
+                                        <button onclick="admin.openAnnouncementModal()" class="btn-amazon">
+                                            <i class="fas fa-plus mr-1"></i> Create New
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                                        <div class="flex gap-2 mb-4 overflow-x-auto pb-2">
+                                            <button onclick="admin.filterAnnouncements('all')" class="px-4 py-2 bg-[#232f3e] text-white rounded-full text-sm font-bold">All</button>
+                                            <button onclick="admin.filterAnnouncements('PROMOTIONAL')" class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-bold">Promotional</button>
+                                            <button onclick="admin.filterAnnouncements('SECURITY ALERT')" class="px-4 py-2 bg-red-100 text-red-700 rounded-full text-sm font-bold">Security</button>
+                                            <button onclick="admin.filterAnnouncements('ANNOUNCEMENT')" class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-bold">Announcement</button>
+                                            <button onclick="admin.filterAnnouncements('PROMO')" class="px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-bold">Promo</button>
+                                            <button onclick="admin.filterAnnouncements('BONANZA')" class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-bold">Bonanza</button>
+                                        </div>
+                                        
+                                        <div id="admin-announcements-list" class="space-y-4">
+                                            <!-- Announcements injected here -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Negotiations -->
+                                <div id="admin-tab-negotiations" class="admin-tab-content hidden">
+                                    <div id="admin-negotiations-list" class="space-y-4"></div>
+                                </div>
+
+                                <!-- Password Resets -->
+                                <div id="admin-tab-resets" class="admin-tab-content hidden">
+                                    <div id="admin-resets-list" class="space-y-4"></div>
+                                </div>
+
+                                <!-- Support Chat -->
+                                <div id="admin-tab-support" class="admin-tab-content hidden">
+                                    <div class="grid md:grid-cols-3 gap-4 h-[400px]">
+                                        <div class="border rounded-lg overflow-y-auto">
+                                            <div class="bg-gray-100 p-3 font-bold text-sm">Active Chats</div>
+                                            <div id="admin-chat-users"></div>
+                                        </div>
+                                        <div class="md:col-span-2 border rounded-lg flex flex-col">
+                                            <div id="admin-chat-header" class="bg-[#232f3e] text-white p-3 rounded-t-lg font-bold">Select a user</div>
+                                            <div id="admin-chat-messages" class="flex-1 overflow-y-auto p-4 bg-gray-50"></div>
+                                            <div class="p-3 border-t flex gap-2">
+                                                <input type="text" id="admin-chat-input" class="flex-1 border rounded px-3 py-2" placeholder="Reply as admin...">
+                                                <button onclick="admin.sendAdminReply()" class="btn-amazon px-4">Send</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Settings -->
+                                <div id="admin-tab-settings" class="admin-tab-content hidden">
+                                    <div class="max-w-md space-y-4">
+                                        <div>
+                                            <label class="block font-bold mb-1">Bank Name</label>
+                                            <input type="text" id="settings-bank" class="w-full border rounded px-3 py-2">
+                                        </div>
+                                        <div>
+                                            <label class="block font-bold mb-1">Account Name</label>
+                                            <input type="text" id="settings-account-name" class="w-full border rounded px-3 py-2">
+                                        </div>
+                                        <div>
+                                            <label class="block font-bold mb-1">Account Number</label>
+                                            <input type="text" id="settings-account" class="w-full border rounded px-3 py-2">
+                                        </div>
+                                        <div>
+                                            <label class="block font-bold mb-1">Banner Text</label>
+                                            <input type="text" id="settings-banner" class="w-full border rounded px-3 py-2">
+                                        </div>
+                                        <button onclick="admin.saveSettings()" class="btn-amazon w-full py-3 font-bold">Save Settings</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END ADMIN DASHBOARD -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Passkey Modal -->
+    <div id="passkey-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-lg max-w-sm w-full">
+            <h3 class="text-xl font-bold mb-4 text-center">Admin Verification</h3>
+            <p class="text-gray-600 text-sm mb-4 text-center">Enter 6-digit security passkey</p>
+            <input type="password" id="admin-passkey-input" maxlength="6" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-center text-2xl tracking-[0.5em] mb-4 outline-none focus:border-[#febd69]" placeholder="••••••">
+            <button onclick="admin.verifyPasskey()" class="btn-amazon-dark w-full py-3 font-bold">Verify</button>
+            <button onclick="document.getElementById('passkey-modal').classList.add('hidden')" class="w-full mt-2 text-gray-600 hover:underline text-sm">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-lg w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold" id="modal-title">Add Product</h3>
+                <button onclick="document.getElementById('product-modal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="admin.saveProduct(event)" class="space-y-4">
+                <input type="hidden" id="prod-id">
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-[#febd69]" onclick="document.getElementById('prod-image-file').click()">
+                    <input type="file" id="prod-image-file" class="hidden" accept="image/*" onchange="admin.previewImage(this)">
+                    <img id="prod-preview" class="hidden max-h-40 mx-auto rounded mb-2">
+                    <div id="prod-placeholder">
+                        <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                        <p class="text-gray-500">Click to upload image</p>
+                    </div>
+                </div>
+                
+                <input type="url" id="prod-image-url" placeholder="Or paste image URL" class="w-full border rounded px-3 py-2" onchange="admin.loadImageFromUrl(this.value)">
+                
+                <select id="prod-category" class="w-full border rounded px-3 py-2">
+                    <option value="watches">Watches</option>
+                    <option value="bags">Bags</option>
+                    <option value="jewelry">Jewelry</option>
+                    <option value="shoes">Shoes</option>
+                    <option value="accessories">Accessories</option>
+                </select>
+
+                <input type="text" id="prod-name" placeholder="Product Name" required class="w-full border rounded px-3 py-2">
+                <textarea id="prod-desc" placeholder="Description" rows="3" required class="w-full border rounded px-3 py-2"></textarea>
+                <input type="number" id="prod-price" placeholder="Price (₦)" required class="w-full border rounded px-3 py-2">
+                
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="prod-shipping" checked class="rounded">
+                        <span>Enable Shipping</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="prod-visible" checked class="rounded">
+                        <span>Visible</span>
+                    </label>
+                </div>
+                
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="document.getElementById('product-modal').classList.add('hidden')" class="flex-1 border border-gray-300 py-2 rounded hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="flex-1 btn-amazon py-2 font-bold">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announcement-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold" id="announcement-modal-title">Create Announcement</h3>
+                <button onclick="document.getElementById('announcement-modal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="admin.saveAnnouncement(event)" class="space-y-4">
+                <input type="hidden" id="announcement-id">
+                
+                <!-- Tag Selection -->
+                <div>
+                    <label class="block font-bold mb-2">Announcement Type</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="announcement-tag" value="PROMOTIONAL" class="hidden peer" checked>
+                            <div class="peer-checked:bg-blue-500 peer-checked:text-white bg-blue-50 text-blue-700 border border-blue-200 rounded-lg p-3 text-center text-sm font-bold transition">
+                                <i class="fas fa-ad mb-1 block text-lg"></i>
+                                PROMOTIONAL
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="announcement-tag" value="SECURITY ALERT" class="hidden peer">
+                            <div class="peer-checked:bg-red-500 peer-checked:text-white bg-red-50 text-red-700 border border-red-200 rounded-lg p-3 text-center text-sm font-bold transition">
+                                <i class="fas fa-shield-alt mb-1 block text-lg"></i>
+                                SECURITY ALERT
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="announcement-tag" value="ANNOUNCEMENT" class="hidden peer">
+                            <div class="peer-checked:bg-purple-500 peer-checked:text-white bg-purple-50 text-purple-700 border border-purple-200 rounded-lg p-3 text-center text-sm font-bold transition">
+                                <i class="fas fa-bullhorn mb-1 block text-lg"></i>
+                                ANNOUNCEMENT
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="announcement-tag" value="PROMO" class="hidden peer">
+                            <div class="peer-checked:bg-orange-500 peer-checked:text-white bg-orange-50 text-orange-700 border border-orange-200 rounded-lg p-3 text-center text-sm font-bold transition">
+                                <i class="fas fa-percent mb-1 block text-lg"></i>
+                                PROMO
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="announcement-tag" value="BONANZA" class="hidden peer">
+                            <div class="peer-checked:bg-green-500 peer-checked:text-white bg-green-50 text-green-700 border border-green-200 rounded-lg p-3 text-center text-sm font-bold transition">
+                                <i class="fas fa-gift mb-1 block text-lg"></i>
+                                BONANZA
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div>
+                    <label class="block font-bold mb-1">Title</label>
+                    <input type="text" id="announcement-title" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Enter announcement title">
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <label class="block font-bold mb-1">Content</label>
+                    <textarea id="announcement-content" rows="4" required class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Enter announcement details..."></textarea>
+                </div>
+
+                <!-- Image Upload -->
+                <div>
+                    <label class="block font-bold mb-2">Attach Image (Optional)</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-[#febd69]" onclick="document.getElementById('announcement-image-file').click()">
+                        <input type="file" id="announcement-image-file" class="hidden" accept="image/*" onchange="admin.previewAnnouncementImage(this)">
+                        <img id="announcement-preview" class="hidden max-h-48 mx-auto rounded mb-2">
+                        <div id="announcement-placeholder">
+                            <i class="fas fa-image text-3xl text-gray-400 mb-2"></i>
+                            <p class="text-gray-500">Click to upload image</p>
+                            <p class="text-xs text-gray-400 mt-1">Recommended: 1200x600px</p>
+                        </div>
+                    </div>
+                    <input type="url" id="announcement-image-url" placeholder="Or paste image URL" class="w-full border rounded px-3 py-2 mt-2" onchange="admin.loadAnnouncementImageFromUrl(this.value)">
+                </div>
+
+                <!-- Display Options -->
+                <div class="flex gap-4 pt-2">
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="announcement-featured" class="rounded">
+                        <span class="font-bold">Featured (Show on Homepage)</span>
+                    </label>
+                    <label class="flex items-center gap-2">
+                        <input type="checkbox" id="announcement-active" checked class="rounded">
+                        <span class="font-bold">Active</span>
+                    </label>
+                </div>
+                
+                <div class="flex gap-2 pt-4 border-t">
+                    <button type="button" onclick="document.getElementById('announcement-modal').classList.add('hidden')" class="flex-1 border border-gray-300 py-3 rounded hover:bg-gray-50 font-bold">Cancel</button>
+                    <button type="submit" class="flex-1 btn-amazon-dark py-3 font-bold">Publish Announcement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="user-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">User Details</h3>
+                <button onclick="document.getElementById('user-modal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div id="user-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+    <script>
+        // Data Store
+        const store = {
+            users: JSON.parse(localStorage.getItem('rc2_users')) || [],
+            products: JSON.parse(localStorage.getItem('rc2_products')) || [
+                { id: 1, name: 'Luxury Gold Watch', price: 85000, desc: '18K Gold plated automatic movement', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80', category: 'watches', shipping: true, visible: true },
+                { id: 2, name: 'Designer Leather Bag', price: 45000, desc: 'Genuine Italian leather', image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80', category: 'bags', shipping: true, visible: true },
+                { id: 3, name: 'Diamond Necklace', price: 125000, desc: 'Certified VS1 diamonds', image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80', category: 'jewelry', shipping: true, visible: true },
+                { id: 4, name: 'Premium Sunglasses', price: 25000, desc: 'UV400 polarized lenses', image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80', category: 'accessories', shipping: true, visible: true }
+            ],
+            orders: JSON.parse(localStorage.getItem('rc2_orders')) || [],
+            resetRequests: JSON.parse(localStorage.getItem('rc2_resets')) || [],
+            chats: JSON.parse(localStorage.getItem('rc2_chats')) || [],
+            negotiations: JSON.parse(localStorage.getItem('rc2_negotiations')) || [],
+            announcements: JSON.parse(localStorage.getItem('rc2_announcements')) || [
+                {
+                    id: 1,
+                    title: "Welcome to The Rejoice Collection",
+                    content: "Discover our exclusive luxury items. Free shipping on orders above ₦50,000!",
+                    tag: "ANNOUNCEMENT",
+                    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
+                    featured: true,
+                    active: true,
+                    createdAt: new Date().toISOString()
+                }
+            ],
+            settings: JSON.parse(localStorage.getItem('rc2_settings')) || { 
+                bank: 'First Bank of Nigeria', 
+                accountName: 'THE REJOICE COLLECTION LTD',
+                account: '0123456789', 
+                banner: 'ELEGANT AND LUXURY COLLECTION 2026 | Free shipping on orders Above ₦50,000'
+            },
+            currentUser: null,
+            tempUser: null,
+            cart: [],
+            adminLogs: JSON.parse(localStorage.getItem('rc2_logs')) || []
+        };
+
+        // Admin credentials - HIDDEN (no visible admin login page)
+        const ADMIN_EMAIL = "michaelvictor0014";
+        const ADMIN_PASSWORD = "Goodynessy1";
+        const ADMIN_PASSKEY = "RC2024";
+
+        // Router
+        const router = {
+            navigate: (view, params = {}) => {
+                document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+                
+                if (view === 'dashboard' && !store.currentUser) view = 'login';
+                
+                const target = document.getElementById(`view-${view}`);
+                if (target) {
+                    target.classList.add('active');
+                    
+                    if (view === 'home') home.init();
+                    if (view === 'shop') shop.init();
+                    if (view === 'cart') cart.init();
+                    if (view === 'dashboard') user.init();
+                    if (view === 'checkout') checkout.init();
+                    if (view === 'product') productView.init(params);
+                }
+                
+                window.scrollTo(0, 0);
+                ui.updateHeader();
+            }
+        };
+
+        // Mobile Menu Population Function
+        const initMobileMenu = () => {
+            const menuItems = document.getElementById('mobile-menu-items');
+            if (!menuItems) return;
+            
+            const isLoggedIn = !!store.currentUser;
+            const isAdmin = store.currentUser?.isAdmin;
+            
+            menuItems.innerHTML = `
+                <button onclick="router.navigate('home'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 hover:text-[#febd69]">
+                    <i class="fas fa-home mr-2"></i> Home
+                </button>
+                <button onclick="router.navigate('shop'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 hover:text-[#febd69]">
+                    <i class="fas fa-shopping-bag mr-2"></i> Shop All
+                </button>
+                <button onclick="shop.filter('watches'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 pl-4 hover:text-[#febd69]">
+                    • Watches
+                </button>
+                <button onclick="shop.filter('bags'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 pl-4 hover:text-[#febd69]">
+                    • Bags
+                </button>
+                <button onclick="shop.filter('jewelry'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 pl-4 hover:text-[#febd69]">
+                    • Jewelry
+                </button>
+                <button onclick="shop.filter('shoes'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 pl-4 hover:text-[#febd69]">
+                    • Shoes
+                </button>
+                <button onclick="shop.filter('accessories'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 pl-4 hover:text-[#febd69]">
+                    • Accessories
+                </button>
+                
+                ${isLoggedIn ? `
+                    <div class="border-t border-gray-700 mt-4 pt-4">
+                        <button onclick="router.navigate('dashboard'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 hover:text-[#febd69]">
+                            <i class="fas fa-user mr-2"></i> My Account
+                        </button>
+                        <button onclick="router.navigate('cart'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 hover:text-[#febd69]">
+                            <i class="fas fa-shopping-cart mr-2"></i> Cart (${store.cart.length})
+                        </button>
+                        ${isAdmin ? `
+                        <button onclick="router.navigate('dashboard'); admin.showPasskeyModal(); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 text-[#febd69]">
+                            <i class="fas fa-shield-alt mr-2"></i> Admin Panel
+                        </button>
+                        ` : ''}
+                        <button onclick="auth.logout(); ui.toggleMobileMenu()" class="block w-full text-left py-3 text-red-400 hover:text-red-300">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                        </button>
+                    </div>
+                ` : `
+                    <div class="border-t border-gray-700 mt-4 pt-4">
+                        <button onclick="router.navigate('login'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 hover:text-[#febd69]">
+                            <i class="fas fa-sign-in-alt mr-2"></i> Sign In
+                        </button>
+                        <button onclick="router.navigate('register'); ui.toggleMobileMenu()" class="block w-full text-left py-3 border-b border-gray-700 hover:text-[#febd69]">
+                            <i class="fas fa-user-plus mr-2"></i> Create Account
+                        </button>
+                    </div>
+                `}
+            `;
+        };
+
+        // UI Utils
+        const ui = {
+            toast: (msg, type = 'info') => {
+                const container = document.getElementById('toast-container');
+                const el = document.createElement('div');
+                const colors = {
+                    success: 'bg-green-500',
+                    error: 'bg-red-500',
+                    warning: 'bg-yellow-500',
+                    info: 'bg-blue-500'
+                };
+                
+                el.className = `${colors[type] || colors.info} text-white px-6 py-3 rounded shadow-lg font-medium text-sm flex items-center gap-2`;
+                el.innerHTML = `<i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i> ${msg}`;
+                
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            },
+            updateHeader: () => {
+                const greeting = document.getElementById('header-greeting');
+                const cartBadge = document.getElementById('cart-badge');
+                
+                if (store.currentUser) {
+                    greeting.innerText = store.currentUser.name.split(' ')[0];
+                } else {
+                    greeting.innerText = 'sign in';
+                }
+                
+                const count = store.cart.length;
+                cartBadge.classList.toggle('hidden', count === 0);
+                cartBadge.innerText = count;
+                
+                document.getElementById('banner-text').innerText = store.settings.banner;
+                
+                // Populate mobile menu on every header update
+                initMobileMenu();
+            },
+            toggleMobileMenu: () => {
+                // Ensure menu is populated before showing
+                initMobileMenu();
+                document.getElementById('mobile-menu').classList.toggle('translate-x-full');
+            },
+            copyToClipboard: () => {
+                navigator.clipboard.writeText(document.getElementById('account-number').innerText);
+                ui.toast('Account number copied!', 'success');
+            },
+            formatMoney: (amount) => '₦' + parseInt(amount).toLocaleString(),
+            getTagClass: (tag) => {
+                const classes = {
+                    'PROMOTIONAL': 'tag-promotional',
+                    'SECURITY ALERT': 'tag-security',
+                    'ANNOUNCEMENT': 'tag-announcement',
+                    'PROMO': 'tag-promo',
+                    'BONANZA': 'tag-bonanza'
+                };
+                return classes[tag] || 'tag-announcement';
+            },
+            getTagIcon: (tag) => {
+                const icons = {
+                    'PROMOTIONAL': 'fa-ad',
+                    'SECURITY ALERT': 'fa-shield-alt',
+                    'ANNOUNCEMENT': 'fa-bullhorn',
+                    'PROMO': 'fa-percent',
+                    'BONANZA': 'fa-gift'
+                };
+                return icons[tag] || 'fa-bullhorn';
+            }
+        };
+
+        // Home
+        const home = {
+            init: () => {
+                // Render announcements
+                const announcementsGrid = document.getElementById('announcements-grid');
+                const activeAnnouncements = store.announcements
+                    .filter(a => a.active && a.featured)
+                    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                    .slice(0, 3);
+                
+                if (activeAnnouncements.length === 0) {
+                    document.getElementById('announcements-section').classList.add('hidden');
+                } else {
+                    document.getElementById('announcements-section').classList.remove('hidden');
+                    announcementsGrid.innerHTML = activeAnnouncements.map(a => `
+                        <div class="announcement-card ${a.tag.toLowerCase().replace(' ', '-')} bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer" onclick="home.showAnnouncementDetail(${a.id})">
+                            ${a.image ? `
+                                <div class="h-32 overflow-hidden">
+                                    <img src="${a.image}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                                </div>
+                            ` : ''}
+                            <div class="p-4">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="status-badge ${ui.getTagClass(a.tag)} text-xs">
+                                        <i class="fas ${ui.getTagIcon(a.tag)} mr-1"></i> ${a.tag}
+                                    </span>
+                                    <span class="text-xs text-gray-500">${new Date(a.createdAt).toLocaleDateString()}</span>
+                                </div>
+                                <h4 class="font-bold text-lg mb-1 line-clamp-1">${a.title}</h4>
+                                <p class="text-gray-600 text-sm line-clamp-2">${a.content}</p>
+                                <button class="text-blue-600 text-sm font-bold mt-2 hover:underline">Read More <i class="fas fa-arrow-right ml-1"></i></button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                // Render featured products
+                const featured = document.getElementById('featured-products');
+                featured.innerHTML = store.products.filter(p => p.visible !== false).slice(0, 4).map(p => `
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition" onclick="router.navigate('product', {id: ${p.id}})">
+                        <div class="aspect-square">
+                            <img src="${p.image}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-3">
+                            <h4 class="font-medium text-sm mb-1 line-clamp-2">${p.name}</h4>
+                            <div class="text-[#b12704] font-bold">${ui.formatMoney(p.price)}</div>
+                            <button onclick="event.stopPropagation(); cart.add(${p.id})" class="w-full mt-2 bg-[#febd69] hover:bg-[#f3a847] py-1 rounded text-sm font-bold">Add to Cart</button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+            showAnnouncementDetail: (id) => {
+                const a = store.announcements.find(ann => ann.id === id);
+                if (!a) return;
+                
+                // Create modal dynamically
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                        ${a.image ? `
+                            <div class="h-64 overflow-hidden rounded-t-lg">
+                                <img src="${a.image}" class="w-full h-full object-cover">
+                            </div>
+                        ` : ''}
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="status-badge ${ui.getTagClass(a.tag)}">
+                                    <i class="fas ${ui.getTagIcon(a.tag)} mr-1"></i> ${a.tag}
+                                </span>
+                                <span class="text-gray-500 text-sm">${new Date(a.createdAt).toLocaleDateString()}</span>
+                            </div>
+                            <h2 class="text-2xl font-bold mb-4">${a.title}</h2>
+                            <p class="text-gray-700 leading-relaxed whitespace-pre-line">${a.content}</p>
+                            <div class="mt-6 pt-4 border-t flex justify-end">
+                                <button onclick="this.closest('.fixed').remove()" class="btn-amazon px-6 py-2">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                modal.onclick = (e) => {
+                    if (e.target === modal) modal.remove();
+                };
+                document.body.appendChild(modal);
+            }
+        };
+
+        // Shop
+        const shop = {
+            currentFilter: 'all',
+            init: () => {
+                shop.render();
+            },
+            filter: (cat) => {
+                shop.currentFilter = cat;
+                shop.render();
+                // If on mobile, close menu after selection
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('translate-x-full')) {
+                    ui.toggleMobileMenu();
+                }
+            },
+            sort: (type) => {
+                shop.render();
+            },
+            search: (query) => {
+                const grid = document.getElementById('shop-products');
+                if (!query) {
+                    shop.render();
+                    return;
+                }
+                const filtered = store.products.filter(p => 
+                    p.visible !== false && 
+                    (p.name.toLowerCase().includes(query.toLowerCase()) || 
+                     p.desc.toLowerCase().includes(query.toLowerCase()))
+                );
+                grid.innerHTML = filtered.map(p => shop.productCard(p)).join('');
+            },
+            render: () => {
+                const grid = document.getElementById('shop-products');
+                const filtered = shop.currentFilter === 'all' 
+                    ? store.products.filter(p => p.visible !== false)
+                    : store.products.filter(p => p.category === shop.currentFilter && p.visible !== false);
+                
+                grid.innerHTML = filtered.map(p => shop.productCard(p)).join('');
+            },
+            productCard: (p) => `
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition" onclick="router.navigate('product', {id: ${p.id}})">
+                    <div class="aspect-square relative">
+                        <img src="${p.image}" class="w-full h-full object-cover">
+                        <button onclick="event.stopPropagation(); cart.add(${p.id})" class="absolute bottom-2 right-2 w-10 h-10 bg-[#febd69] rounded-full flex items-center justify-center shadow hover:bg-[#f3a847]">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="p-3">
+                        <h4 class="font-medium text-sm mb-1 line-clamp-2">${p.name}</h4>
+                        <div class="text-[#b12704] font-bold">${ui.formatMoney(p.price)}</div>
+                    </div>
+                </div>
+            `
+        };
+
+        // Product View
+        const productView = {
+            init: (params) => {
+                const p = store.products.find(prod => prod.id === params.id);
+                if (!p || p.visible === false) return router.navigate('shop');
+                
+                document.getElementById('product-detail').innerHTML = `
+                    <div class="aspect-square rounded-lg overflow-hidden bg-gray-100">
+                        <img src="${p.image}" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold mb-4">${p.name}</h1>
+                        <div class="text-3xl font-bold text-[#b12704] mb-4">${ui.formatMoney(p.price)}</div>
+                        <p class="text-gray-600 mb-6">${p.desc}</p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                            <p class="font-bold mb-2">Price Negotiation</p>
+                            <p class="text-sm text-gray-600 mb-3">Request a price you see fit</p>
+                            <div class="flex gap-2">
+                                <input type="number" id="negotiate-price" placeholder="Your offer (₦)" class="flex-1 border rounded px-3 py-2">
+                                <button onclick="productView.requestNegotiation(${p.id})" class="btn-amazon px-4">Request</button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <button onclick="cart.add(${p.id})" class="flex-1 btn-amazon py-3 text-lg font-bold">Add to Cart</button>
+                            <button onclick="cart.add(${p.id}); router.navigate('cart')" class="flex-1 btn-amazon-dark py-3 text-lg font-bold">Buy Now</button>
+                        </div>
+                    </div>
+                `;
+            },
+            requestNegotiation: (productId) => {
+                const price = document.getElementById('negotiate-price').value;
+                if (!price || !store.currentUser) {
+                    ui.toast('Please enter a price and login', 'error');
+                    return;
+                }
+                
+                store.negotiations.push({
+                    id: Date.now(),
+                    userId: store.currentUser.id,
+                    userName: store.currentUser.name,
+                    productId,
+                    productName: store.products.find(p => p.id === productId).name,
+                    proposedPrice: parseInt(price),
+                    status: 'Pending',
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem('rc2_negotiations', JSON.stringify(store.negotiations));
+                ui.toast('Price negotiation request sent!', 'success');
+            }
+        };
+
+        // Cart
+        const cart = {
+            add: (id) => {
+                if (!store.currentUser) {
+                    ui.toast('Please sign in first', 'error');
+                    return router.navigate('login');
+                }
+                const p = store.products.find(prod => prod.id === id);
+                store.cart.push({...p, cartId: Date.now()});
+                ui.toast('Added to cart!', 'success');
+                ui.updateHeader();
+            },
+            remove: (idx) => {
+                store.cart.splice(idx, 1);
+                cart.init();
+                ui.updateHeader();
+            },
+            init: () => {
+                const container = document.getElementById('cart-items');
+                const empty = document.getElementById('cart-empty');
+                const summary = document.querySelector('.lg\\:col-span-1');
+                
+                if (store.cart.length === 0) {
+                    container.innerHTML = '';
+                    empty.classList.remove('hidden');
+                    summary.classList.add('hidden');
+                    return;
+                }
+                
+                empty.classList.add('hidden');
+                summary.classList.remove('hidden');
+                
+                let subtotal = 0;
+                let hasShipping = false;
+                
+                container.innerHTML = store.cart.map((item, idx) => {
+                    subtotal += parseInt(item.price);
+                    if (item.shipping !== false) hasShipping = true;
+                    return `
+                        <div class="bg-white rounded-lg shadow-sm p-4 flex gap-4">
+                            <img src="${item.image}" class="w-24 h-24 object-cover rounded">
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">${item.name}</h4>
+                                <p class="text-[#b12704] font-bold text-lg mb-2">${ui.formatMoney(item.price)}</p>
+                                <button onclick="cart.remove(${idx})" class="text-blue-600 hover:underline text-sm">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                const shipping = hasShipping ? 2000 : 0;
+                document.getElementById('cart-subtotal').innerText = ui.formatMoney(subtotal);
+                document.getElementById('cart-shipping').innerText = shipping === 0 ? 'FREE' : ui.formatMoney(shipping);
+                document.getElementById('cart-total').innerText = ui.formatMoney(subtotal + shipping);
+            },
+            proceedToCheckout: () => {
+                if (store.cart.length === 0) return;
+                router.navigate('checkout');
+            }
+        };
+
+        // Checkout
+        const checkout = {
+            screenshot: null,
+            init: () => {
+                const id = 'ORD-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+                document.getElementById('checkout-order-id').innerText = id;
+                
+                const subtotal = store.cart.reduce((sum, item) => sum + item.price, 0);
+                const hasShipping = store.cart.some(item => item.shipping !== false);
+                const shipping = hasShipping ? 2000 : 0;
+                
+                document.getElementById('checkout-amount').innerText = ui.formatMoney(subtotal + shipping);
+                document.getElementById('bank-name').innerText = store.settings.bank;
+                document.getElementById('account-number').innerText = store.settings.account;
+                document.getElementById('checkout-address').innerText = store.currentUser?.address || 'Not set';
+                
+                checkout.currentOrderId = id;
+                checkout.screenshot = null;
+            },
+            handleFile: (input) => {
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        checkout.screenshot = e.target.result;
+                        document.getElementById('upload-preview').src = e.target.result;
+                        document.getElementById('upload-preview').classList.remove('hidden');
+                        document.getElementById('upload-placeholder').classList.add('hidden');
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
+            confirm: () => {
+                const subtotal = store.cart.reduce((sum, item) => sum + item.price, 0);
+                const hasShipping = store.cart.some(item => item.shipping !== false);
+                const shipping = hasShipping ? 2000 : 0;
+                
+                const order = {
+                    id: checkout.currentOrderId,
+                    userId: store.currentUser.id,
+                    userName: store.currentUser.name,
+                    userEmail: store.currentUser.email,
+                    userPhone: store.currentUser.phone,
+                    userAddress: store.currentUser.address,
+                    items: [...store.cart],
+                    subtotal,
+                    shipping,
+                    total: subtotal + shipping,
+                    status: 'Pending Payment',
+                    screenshot: checkout.screenshot,
+                    date: new Date().toLocaleString(),
+                    refundStatus: null
+                };
+                
+                store.orders.push(order);
+                localStorage.setItem('rc2_orders', JSON.stringify(store.orders));
+                
+                store.cart = [];
+                ui.updateHeader();
+                ui.toast('Order placed successfully!', 'success');
+                router.navigate('dashboard');
+            }
+        };
+
+        // Auth
+        const auth = {
+            register: (e) => {
+                e.preventDefault();
+                const form = e.target;
+                const newUser = {
+                    id: Date.now(),
+                    name: form.fullname.value,
+                    email: form.email.value,
+                    dob: form.dob.value,
+                    address: form.address.value,
+                    phone: form.phone.value,
+                    password: form.password.value,
+                    role: 'Regular',
+                    status: 'Active',
+                    isAdmin: false,
+                    avatar: null
+                };
+                
+                if (store.users.find(u => u.email === newUser.email)) {
+                    return ui.toast('Email already registered', 'error');
+                }
+                
+                store.users.push(newUser);
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                ui.toast('Account created! Please sign in', 'success');
+                router.navigate('login');
+            },
+            login: (e) => {
+                e.preventDefault();
+                const email = e.target.email.value;
+                const password = e.target.password.value;
+                
+                // Check if admin credentials
+                if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                    let adminUser = store.users.find(u => u.email === 'admin@rejoicerc.com');
+                    if (!adminUser) {
+                        adminUser = {
+                            id: 0,
+                            name: 'Administrator',
+                            email: 'admin@rejoicerc.com',
+                            password: ADMIN_PASSWORD,
+                            isAdmin: true,
+                            status: 'Active',
+                            role: 'Admin',
+                            phone: '',
+                            address: ''
+                        };
+                        store.users.push(adminUser);
+                        localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                    }
+                    store.currentUser = adminUser;
+                    ui.toast('Welcome Admin!', 'success');
+                    router.navigate('dashboard');
+                    return;
+                }
+                
+                const user = store.users.find(u => u.email === email);
+                if (!user) return ui.toast('User not found', 'error');
+                if (user.status === 'Frozen') return ui.toast('Account frozen', 'error');
+                if (user.status === 'Banned') return ui.toast('Account banned', 'error');
+                
+                if (user.tempPassword && user.tempPassword === password) {
+                    store.tempUser = user;
+                    auth.startCountdown();
+                    return router.navigate('force-reset');
+                }
+                
+                if (user.password !== password) return ui.toast('Invalid password', 'error');
+                
+                store.currentUser = user;
+                ui.toast(`Welcome, ${user.name}!`, 'success');
+                router.navigate('dashboard');
+            },
+            checkEmailForReset: () => {
+                const email = document.getElementById('forgot-email').value;
+                const user = store.users.find(u => u.email === email);
+                if (!user) return ui.toast('Email not found', 'error');
+                
+                // Check if there's an approved reset request
+                const approvedRequest = store.resetRequests.find(r => r.email === email && r.status === 'Approved');
+                
+                if (approvedRequest) {
+                    // Show security questions
+                    document.getElementById('forgot-step-1').classList.add('hidden');
+                    document.getElementById('forgot-step-security').classList.remove('hidden');
+                    store.tempResetUser = user;
+                    store.tempResetCode = approvedRequest.code;
+                } else {
+                    // Submit new request
+                    store.resetRequests.push({
+                        id: Date.now(),
+                        userId: user.id,
+                        email,
+                        username: user.name,
+                        dob: user.dob,
+                        phone: user.phone,
+                        status: 'Pending',
+                        code: null,
+                        time: new Date().toLocaleString()
+                    });
+                    localStorage.setItem('rc2_resets', JSON.stringify(store.resetRequests));
+                    
+                    document.getElementById('forgot-step-1').classList.add('hidden');
+                    document.getElementById('forgot-step-2').classList.remove('hidden');
+                    ui.toast('Reset request submitted for admin approval', 'success');
+                }
+            },
+            verifySecurityQuestions: () => {
+                const email = document.getElementById('sec-email').value;
+                const dob = document.getElementById('sec-dob').value;
+                const phone = document.getElementById('sec-phone').value;
+                const code = document.getElementById('sec-code').value;
+                
+                const user = store.tempResetUser;
+                
+                if (email !== user.email || dob !== user.dob || phone !== user.phone) {
+                    return ui.toast('Security answers incorrect', 'error');
+                }
+                
+                if (code !== store.tempResetCode) {
+                    return ui.toast('Invalid reset code', 'error');
+                }
+                
+                // Allow password reset
+                const newPass = prompt('Enter your new password:');
+                if (newPass && newPass.length >= 6) {
+                    const idx = store.users.findIndex(u => u.id === user.id);
+                    store.users[idx].password = newPass;
+                    store.users[idx].tempPassword = null;
+                    localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                    
+                    // Mark request as used
+                    const reqIdx = store.resetRequests.findIndex(r => r.code === code);
+                    store.resetRequests[reqIdx].status = 'Used';
+                    localStorage.setItem('rc2_resets', JSON.stringify(store.resetRequests));
+                    
+                    ui.toast('Password reset successful!', 'success');
+                    router.navigate('login');
+                }
+            },
+            startCountdown: () => {
+                let timeLeft = 1200;
+                const interval = setInterval(() => {
+                    const minutes = Math.floor(timeLeft / 60);
+                    const seconds = timeLeft % 60;
+                    const el = document.getElementById('temp-password-countdown');
+                    if (el) el.innerText = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(interval);
+                        ui.toast('Temporary password expired', 'error');
+                        router.navigate('login');
+                    }
+                    timeLeft--;
+                }, 1000);
+            },
+            forcePasswordChange: (e) => {
+                e.preventDefault();
+                const oldPass = document.getElementById('force-old').value;
+                const newPass = document.getElementById('force-new').value;
+                const confirmPass = document.getElementById('force-confirm').value;
+                
+                if (newPass !== confirmPass) return ui.toast('Passwords do not match', 'error');
+                
+                const idx = store.users.findIndex(u => u.id === store.tempUser.id);
+                if (store.users[idx].tempPassword !== oldPass) {
+                    return ui.toast('Invalid temporary password', 'error');
+                }
+                
+                store.users[idx].password = newPass;
+                store.users[idx].tempPassword = null;
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                
+                store.currentUser = store.users[idx];
+                store.tempUser = null;
+                ui.toast('Password updated!', 'success');
+                router.navigate('dashboard');
+            },
+            logout: () => {
+                store.currentUser = null;
+                store.cart = [];
+                ui.toast('Logged out', 'success');
+                router.navigate('home');
+            }
+        };
+
+        // User Dashboard
+        const user = {
+            init: () => {
+                if (!store.currentUser) return;
+                
+                document.getElementById('user-name').innerText = store.currentUser.name;
+                document.getElementById('user-role').innerText = store.currentUser.role || 'Regular';
+                document.getElementById('user-avatar').innerText = store.currentUser.name[0];
+                
+                // Show admin access if admin
+                const adminSection = document.getElementById('admin-access-section');
+                if (store.currentUser.isAdmin) {
+                    adminSection.classList.remove('hidden');
+                } else {
+                    adminSection.classList.add('hidden');
+                }
+                
+                // Fill forms
+                document.getElementById('edit-name').value = store.currentUser.name || '';
+                document.getElementById('edit-phone').value = store.currentUser.phone || '';
+                document.getElementById('edit-address').value = store.currentUser.address || '';
+                
+                user.loadOrders();
+                user.loadChat();
+                user.switchTab('orders');
+            },
+            switchTab: (tab) => {
+                document.querySelectorAll('.dash-tab').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`tab-${tab}`).classList.remove('hidden');
+                
+                document.querySelectorAll('[id^="nav-"]').forEach(el => {
+                    el.classList.remove('border-[#febd69]', 'bg-gray-50', 'font-bold');
+                    el.classList.add('border-transparent');
+                });
+                document.getElementById(`nav-${tab}`)?.classList.add('border-[#febd69]', 'bg-gray-50', 'font-bold');
+                document.getElementById(`nav-${tab}`)?.classList.remove('border-transparent');
+            },
+            loadOrders: () => {
+                const userOrders = store.orders.filter(o => o.userId === store.currentUser.id).reverse();
+                const container = document.getElementById('orders-list');
+                
+                if (userOrders.length === 0) {
+                    container.innerHTML = '<div class="bg-white p-6 rounded-lg text-gray-500 text-center">No orders yet</div>';
+                    return;
+                }
+                
+                container.innerHTML = userOrders.map(order => `
+                    <div class="bg-white rounded-lg shadow-sm p-4 mb-4">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <p class="font-mono font-bold text-[#b12704]">${order.id}</p>
+                                <p class="text-gray-500 text-sm">${order.date}</p>
+                            </div>
+                            <span class="status-badge status-${order.status.toLowerCase().replace(' ', '-')}">${order.status}</span>
+                        </div>
+                        <div class="border-t pt-3 flex justify-between items-center">
+                            <span class="font-bold">${ui.formatMoney(order.total)}</span>
+                            ${order.status === 'Pending Payment' ? `
+                                <button onclick="user.cancelOrder('${order.id}')" class="text-blue-600 hover:underline text-sm">Cancel Order</button>
+                            ` : ''}
+                            ${order.status === 'Delivered Successfully' && !order.refundStatus ? `
+                                <button onclick="user.requestRefund('${order.id}')" class="text-[#b12704] hover:underline text-sm">Request Refund</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            },
+            cancelOrder: (orderId) => {
+                const reason = prompt('Reason for cancellation:');
+                if (!reason) return;
+                const order = store.orders.find(o => o.id === orderId);
+                order.status = 'Cancelled';
+                order.cancellationReason = reason;
+                localStorage.setItem('rc2_orders', JSON.stringify(store.orders));
+                ui.toast('Order cancelled', 'success');
+                user.loadOrders();
+            },
+            requestRefund: (orderId) => {
+                const reason = prompt('Reason for refund:');
+                if (!reason) return;
+                const order = store.orders.find(o => o.id === orderId);
+                order.refundStatus = 'Requested';
+                order.refundReason = reason;
+                localStorage.setItem('rc2_orders', JSON.stringify(store.orders));
+                ui.toast('Refund requested', 'success');
+                user.loadOrders();
+            },
+            loadChat: () => {
+                const container = document.getElementById('chat-messages');
+                const msgs = store.chats.filter(c => c.userId === store.currentUser.id);
+                
+                container.innerHTML = msgs.map(m => `
+                    <div class="chat-message ${m.isAdmin ? 'admin' : 'user'}">
+                        <div class="text-sm">${m.message}</div>
+                        <div class="text-xs opacity-70 mt-1">${new Date(m.time).toLocaleTimeString()}</div>
+                    </div>
+                `).join('');
+                
+                container.scrollTop = container.scrollHeight;
+            },
+            sendMessage: (e) => {
+                e.preventDefault();
+                const input = document.getElementById('chat-input');
+                const msg = input.value;
+                if (!msg) return;
+                
+                store.chats.push({
+                    userId: store.currentUser.id,
+                    message: msg,
+                    isAdmin: false,
+                    time: new Date().toISOString()
+                });
+                localStorage.setItem('rc2_chats', JSON.stringify(store.chats));
+                input.value = '';
+                user.loadChat();
+            },
+            saveProfile: (e) => {
+                e.preventDefault();
+                const idx = store.users.findIndex(u => u.id === store.currentUser.id);
+                store.users[idx].name = document.getElementById('edit-name').value;
+                store.users[idx].phone = document.getElementById('edit-phone').value;
+                store.users[idx].address = document.getElementById('edit-address').value;
+                store.currentUser = store.users[idx];
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                ui.toast('Profile updated', 'success');
+            },
+            changePassword: (e) => {
+                e.preventDefault();
+                const inputs = e.target.querySelectorAll('input');
+                if (inputs[0].value !== store.currentUser.password) return ui.toast('Wrong current password', 'error');
+                if (inputs[1].value !== inputs[2].value) return ui.toast('Passwords do not match', 'error');
+                
+                const idx = store.users.findIndex(u => u.id === store.currentUser.id);
+                store.users[idx].password = inputs[1].value;
+                store.currentUser = store.users[idx];
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                ui.toast('Password changed', 'success');
+                e.target.reset();
+            }
+        };
+
+        // Admin
+        const admin = {
+            currentChatUser: null,
+            currentAnnouncementFilter: 'all',
+            showPasskeyModal: () => {
+                document.getElementById('passkey-modal').classList.remove('hidden');
+                document.getElementById('passkey-modal').classList.add('flex');
+            },
+            verifyPasskey: () => {
+                const input = document.getElementById('admin-passkey-input').value;
+                if (input === ADMIN_PASSKEY) {
+                    document.getElementById('passkey-modal').classList.add('hidden');
+                    document.getElementById('admin-dashboard').classList.remove('hidden');
+                    document.querySelector('.dash-tab:not(#admin-dashboard)').classList.add('hidden');
+                    admin.initDashboard();
+                } else {
+                    ui.toast('Invalid passkey', 'error');
+                }
+            },
+            exitAdmin: () => {
+                document.getElementById('admin-dashboard').classList.add('hidden');
+                document.getElementById('tab-orders').classList.remove('hidden');
+            },
+            initDashboard: () => {
+                admin.renderAnalytics();
+                admin.switchTab('overview');
+            },
+            switchTab: (tab) => {
+                document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+                
+                document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                    btn.classList.remove('text-[#febd69]', 'border-b-2', 'border-[#febd69]');
+                    btn.classList.add('text-gray-600');
+                });
+                document.querySelector(`[data-tab="${tab}"]`).classList.add('text-[#febd69]', 'border-b-2', 'border-[#febd69]');
+                document.querySelector(`[data-tab="${tab}"]`).classList.remove('text-gray-600');
+                
+                if (tab === 'users') admin.renderUsers();
+                if (tab === 'orders') admin.renderOrders();
+                if (tab === 'products') admin.renderProducts();
+                if (tab === 'announcements') admin.renderAnnouncements();
+                if (tab === 'negotiations') admin.renderNegotiations();
+                if (tab === 'resets') admin.renderResets();
+                if (tab === 'support') admin.renderSupport();
+                if (tab === 'settings') admin.loadSettings();
+            },
+            renderAnalytics: () => {
+                document.getElementById('stat-users').innerText = store.users.filter(u => !u.isAdmin).length;
+                document.getElementById('stat-orders').innerText = store.orders.length;
+                
+                const revenue = store.orders
+                    .filter(o => o.status === 'Delivered Successfully')
+                    .reduce((sum, o) => sum + o.total, 0);
+                document.getElementById('stat-revenue').innerText = ui.formatMoney(revenue);
+                
+                const pending = store.resetRequests.filter(r => r.status === 'Pending').length + 
+                               store.negotiations.filter(n => n.status === 'Pending').length;
+                document.getElementById('stat-pending').innerText = pending;
+                
+                const ctx = document.getElementById('revenueChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Revenue',
+                            data: [0, revenue * 0.1, revenue * 0.3, revenue * 0.5, revenue * 0.7, revenue],
+                            borderColor: '#ff9900',
+                            backgroundColor: 'rgba(255, 153, 0, 0.1)',
+                            fill: true
+                        }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                });
+            },
+            renderUsers: () => {
+                const tbody = document.getElementById('admin-users-list');
+                tbody.innerHTML = store.users.filter(u => !u.isAdmin).map(u => `
+                    <tr>
+                        <td>
+                            <div class="font-bold">${u.name}</div>
+                            <div class="text-gray-500 text-sm">${u.email}</div>
+                        </td>
+                        <td>
+                            <select onchange="admin.updateRole(${u.id}, this.value)" class="border rounded px-2 py-1 text-sm">
+                                <option ${u.role === 'Regular' ? 'selected' : ''}>Regular</option>
+                                <option ${u.role === 'Verified' ? 'selected' : ''}>Verified</option>
+                                <option ${u.role === 'VIP' ? 'selected' : ''}>VIP</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select onchange="admin.updateStatus(${u.id}, this.value)" class="border rounded px-2 py-1 text-sm ${u.status === 'Active' ? 'text-green-600' : u.status === 'Frozen' ? 'text-blue-600' : 'text-red-600'}">
+                                <option ${u.status === 'Active' ? 'selected' : ''}>Active</option>
+                                <option ${u.status === 'Frozen' ? 'selected' : ''}>Frozen</option>
+                                <option ${u.status === 'Banned' ? 'selected' : ''}>Banned</option>
+                            </select>
+                        </td>
+                        <td>
+                            <button onclick="admin.viewUser(${u.id})" class="text-blue-600 hover:underline mr-2">View</button>
+                            <button onclick="admin.sendUserMessage(${u.id})" class="text-green-600 hover:underline">Message</button>
+                        </td>
+                    </tr>
+                `).join('');
+            },
+            updateRole: (id, role) => {
+                const idx = store.users.findIndex(u => u.id === id);
+                store.users[idx].role = role;
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                ui.toast('Role updated', 'success');
+            },
+            updateStatus: (id, status) => {
+                const idx = store.users.findIndex(u => u.id === id);
+                store.users[idx].status = status;
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                admin.renderUsers();
+            },
+            viewUser: (id) => {
+                const u = store.users.find(user => user.id === id);
+                const orders = store.orders.filter(o => o.userId === id);
+                
+                document.getElementById('user-detail-content').innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" id="view-user-name" value="${u.name}" class="border rounded px-3 py-2">
+                        <input type="email" id="view-user-email" value="${u.email}" class="border rounded px-3 py-2">
+                        <input type="tel" id="view-user-phone" value="${u.phone || ''}" class="border rounded px-3 py-2">
+                        <input type="text" value="${u.dob || ''}" readonly class="border rounded px-3 py-2 bg-gray-100">
+                    </div>
+                    <textarea id="view-user-address" rows="2" class="w-full border rounded px-3 py-2 mb-4">${u.address || ''}</textarea>
+                    <div class="border-t pt-4">
+                        <h4 class="font-bold mb-2">Orders (${orders.length})</h4>
+                        ${orders.map(o => `
+                            <div class="bg-gray-50 p-2 rounded mb-2 text-sm flex justify-between">
+                                <span>${o.id}</span>
+                                <span class="${o.status === 'Delivered Successfully' ? 'text-green-600' : 'text-yellow-600'}">${o.status}</span>
+                                <span>${ui.formatMoney(o.total)}</span>
+                            </div>
+                        `).join('') || '<p class="text-gray-500 text-sm">No orders</p>'}
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="admin.saveUserDetails(${u.id})" class="btn-amazon flex-1">Save Changes</button>
+                        <button onclick="document.getElementById('user-modal').classList.add('hidden')" class="border border-gray-300 px-4 py-2 rounded flex-1">Close</button>
+                    </div>
+                `;
+                document.getElementById('user-modal').classList.remove('hidden');
+                document.getElementById('user-modal').classList.add('flex');
+            },
+            saveUserDetails: (id) => {
+                const idx = store.users.findIndex(u => u.id === id);
+                store.users[idx].name = document.getElementById('view-user-name').value;
+                store.users[idx].email = document.getElementById('view-user-email').value;
+                store.users[idx].phone = document.getElementById('view-user-phone').value;
+                store.users[idx].address = document.getElementById('view-user-address').value;
+                localStorage.setItem('rc2_users', JSON.stringify(store.users));
+                ui.toast('User updated', 'success');
+                document.getElementById('user-modal').classList.add('hidden');
+                admin.renderUsers();
+            },
+            sendUserMessage: (userId) => {
+                const msg = prompt('Enter message:');
+                if (!msg) return;
+                store.chats.push({
+                    userId,
+                    message: `[ADMIN] ${msg}`,
+                    isAdmin: true,
+                    time: new Date().toISOString()
+                });
+                localStorage.setItem('rc2_chats', JSON.stringify(store.chats));
+                ui.toast('Message sent', 'success');
+            },
+            renderOrders: () => {
+                document.getElementById('admin-orders-list').innerHTML = store.orders.map(o => `
+                    <tr>
+                        <td class="font-mono text-[#b12704]">${o.id}</td>
+                        <td>${o.userName}</td>
+                        <td class="font-bold">${ui.formatMoney(o.total)}</td>
+                        <td>
+                            <select onchange="admin.updateOrderStatus('${o.id}', this.value)" class="border rounded px-2 py-1 text-sm">
+                                <option ${o.status === 'Pending Payment' ? 'selected' : ''}>Pending Payment</option>
+                                <option ${o.status === 'Paid' ? 'selected' : ''}>Paid</option>
+                                <option ${o.status === 'Preparing Package' ? 'selected' : ''}>Preparing Package</option>
+                                <option ${o.status === 'In Delivery' ? 'selected' : ''}>In Delivery</option>
+                                <option ${o.status === 'Delivered Successfully' ? 'selected' : ''}>Delivered Successfully</option>
+                                <option ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                            </select>
+                        </td>
+                        <td>
+                            ${o.screenshot ? `<a href="${o.screenshot}" target="_blank" class="text-blue-600 hover:underline mr-2">View</a>` : ''}
+                            <button onclick="admin.cancelOrder('${o.id}')" class="text-red-600 hover:underline">Cancel</button>
+                        </td>
+                    </tr>
+                `).join('');
+            },
+            updateOrderStatus: (id, status) => {
+                const idx = store.orders.findIndex(o => o.id === id);
+                store.orders[idx].status = status;
+                localStorage.setItem('rc2_orders', JSON.stringify(store.orders));
+                ui.toast('Status updated', 'success');
+            },
+            cancelOrder: (id) => {
+                const reason = prompt('Cancellation reason:');
+                if (!reason) return;
+                const idx = store.orders.findIndex(o => o.id === id);
+                store.orders[idx].status = 'Cancelled';
+                store.orders[idx].cancellationReason = reason;
+                localStorage.setItem('rc2_orders', JSON.stringify(store.orders));
+                admin.renderOrders();
+            },
+            renderProducts: () => {
+                document.getElementById('admin-products-grid').innerHTML = store.products.map(p => `
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden ${p.visible === false ? 'opacity-50' : ''}">
+                        <div class="aspect-square relative">
+                            <img src="${p.image}" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition flex items-center justify-center gap-2">
+                                <button onclick="admin.editProduct(${p.id})" class="w-10 h-10 bg-[#febd69] rounded-full"><i class="fas fa-edit"></i></button>
+                                <button onclick="admin.toggleProductVisibility(${p.id})" class="w-10 h-10 bg-blue-500 text-white rounded-full"><i class="fas fa-eye${p.visible === false ? '-slash' : ''}"></i></button>
+                                <button onclick="admin.deleteProduct(${p.id})" class="w-10 h-10 bg-red-500 text-white rounded-full"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h4 class="font-bold text-sm truncate">${p.name}</h4>
+                            <p class="text-[#b12704] font-bold">${ui.formatMoney(p.price)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            },
+            openProductModal: () => {
+                document.getElementById('product-modal').classList.remove('hidden');
+                document.getElementById('product-modal').classList.add('flex');
+                document.getElementById('modal-title').innerText = 'Add Product';
+                document.querySelector('#product-modal form').reset();
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-preview').classList.add('hidden');
+                document.getElementById('prod-placeholder').classList.remove('hidden');
+            },
+            previewImage: (input) => {
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        document.getElementById('prod-preview').src = e.target.result;
+                        document.getElementById('prod-preview').classList.remove('hidden');
+                        document.getElementById('prod-placeholder').classList.add('hidden');
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
+            loadImageFromUrl: (url) => {
+                if (url) {
+                    document.getElementById('prod-preview').src = url;
+                    document.getElementById('prod-preview').classList.remove('hidden');
+                    document.getElementById('prod-placeholder').classList.add('hidden');
+                }
+            },
+            saveProduct: (e) => {
+                e.preventDefault();
+                const id = document.getElementById('prod-id').value;
+                const name = document.getElementById('prod-name').value;
+                const desc = document.getElementById('prod-desc').value;
+                const price = parseInt(document.getElementById('prod-price').value);
+                const category = document.getElementById('prod-category').value;
+                const shipping = document.getElementById('prod-shipping').checked;
+                const visible = document.getElementById('prod-visible').checked;
+                
+                let image = document.getElementById('prod-preview').classList.contains('hidden') 
+                    ? 'https://via.placeholder.com/500' 
+                    : document.getElementById('prod-preview').src;
+                
+                if (id) {
+                    const idx = store.products.findIndex(p => p.id == id);
+                    store.products[idx] = { ...store.products[idx], name, desc, price, category, shipping, visible, image };
+                } else {
+                    store.products.push({ id: Date.now(), name, desc, price, category, shipping, visible, image });
+                }
+                
+                localStorage.setItem('rc2_products', JSON.stringify(store.products));
+                document.getElementById('product-modal').classList.add('hidden');
+                admin.renderProducts();
+                ui.toast('Product saved', 'success');
+            },
+            editProduct: (id) => {
+                const p = store.products.find(p => p.id === id);
+                document.getElementById('prod-id').value = p.id;
+                document.getElementById('prod-name').value = p.name;
+                document.getElementById('prod-desc').value = p.desc;
+                document.getElementById('prod-price').value = p.price;
+                document.getElementById('prod-category').value = p.category;
+                document.getElementById('prod-shipping').checked = p.shipping !== false;
+                document.getElementById('prod-visible').checked = p.visible !== false;
+                document.getElementById('prod-preview').src = p.image;
+                document.getElementById('prod-preview').classList.remove('hidden');
+                document.getElementById('prod-placeholder').classList.add('hidden');
+                document.getElementById('product-modal').classList.remove('hidden');
+                document.getElementById('product-modal').classList.add('flex');
+                document.getElementById('modal-title').innerText = 'Edit Product';
+            },
+            toggleProductVisibility: (id) => {
+                const idx = store.products.findIndex(p => p.id === id);
+                store.products[idx].visible = store.products[idx].visible === false ? true : false;
+                localStorage.setItem('rc2_products', JSON.stringify(store.products));
+                admin.renderProducts();
+            },
+            deleteProduct: (id) => {
+                if (!confirm('Delete this product?')) return;
+                store.products = store.products.filter(p => p.id !== id);
+                localStorage.setItem('rc2_products', JSON.stringify(store.products));
+                admin.renderProducts();
+            },
+
+            // Announcement Management
+            openAnnouncementModal: (id = null) => {
+                document.getElementById('announcement-modal').classList.remove('hidden');
+                document.getElementById('announcement-modal').classList.add('flex');
+                
+                if (id) {
+                    const a = store.announcements.find(ann => ann.id === id);
+                    document.getElementById('announcement-modal-title').innerText = 'Edit Announcement';
+                    document.getElementById('announcement-id').value = a.id;
+                    document.getElementById('announcement-title').value = a.title;
+                    document.getElementById('announcement-content').value = a.content;
+                    document.getElementById('announcement-featured').checked = a.featured;
+                    document.getElementById('announcement-active').checked = a.active;
+                    
+                    // Set radio button
+                    document.querySelector(`input[name="announcement-tag"][value="${a.tag}"]`).checked = true;
+                    
+                    if (a.image) {
+                        document.getElementById('announcement-preview').src = a.image;
+                        document.getElementById('announcement-preview').classList.remove('hidden');
+                        document.getElementById('announcement-placeholder').classList.add('hidden');
+                    } else {
+                        document.getElementById('announcement-preview').classList.add('hidden');
+                        document.getElementById('announcement-placeholder').classList.remove('hidden');
+                    }
+                } else {
+                    document.getElementById('announcement-modal-title').innerText = 'Create Announcement';
+                    document.querySelector('#announcement-modal form').reset();
+                    document.getElementById('announcement-id').value = '';
+                    document.getElementById('announcement-preview').classList.add('hidden');
+                    document.getElementById('announcement-placeholder').classList.remove('hidden');
+                    document.querySelector('input[name="announcement-tag"][value="ANNOUNCEMENT"]').checked = true;
+                }
+            },
+            previewAnnouncementImage: (input) => {
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        document.getElementById('announcement-preview').src = e.target.result;
+                        document.getElementById('announcement-preview').classList.remove('hidden');
+                        document.getElementById('announcement-placeholder').classList.add('hidden');
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
+            loadAnnouncementImageFromUrl: (url) => {
+                if (url) {
+                    document.getElementById('announcement-preview').src = url;
+                    document.getElementById('announcement-preview').classList.remove('hidden');
+                    document.getElementById('announcement-placeholder').classList.add('hidden');
+                }
+            },
+            saveAnnouncement: (e) => {
+                e.preventDefault();
+                const id = document.getElementById('announcement-id').value;
+                const title = document.getElementById('announcement-title').value;
+                const content = document.getElementById('announcement-content').value;
+                const tag = document.querySelector('input[name="announcement-tag"]:checked').value;
+                const featured = document.getElementById('announcement-featured').checked;
+                const active = document.getElementById('announcement-active').checked;
+                
+                let image = null;
+                if (!document.getElementById('announcement-preview').classList.contains('hidden')) {
+                    image = document.getElementById('announcement-preview').src;
+                }
+                
+                if (id) {
+                    const idx = store.announcements.findIndex(a => a.id == id);
+                    store.announcements[idx] = { 
+                        ...store.announcements[idx], 
+                        title, content, tag, featured, active, image,
+                        updatedAt: new Date().toISOString()
+                    };
+                } else {
+                    store.announcements.push({
+                        id: Date.now(),
+                        title,
+                        content,
+                        tag,
+                        image,
+                        featured,
+                        active,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+                
+                localStorage.setItem('rc2_announcements', JSON.stringify(store.announcements));
+                document.getElementById('announcement-modal').classList.add('hidden');
+                admin.renderAnnouncements();
+                ui.toast('Announcement saved', 'success');
+            },
+            filterAnnouncements: (filter) => {
+                admin.currentAnnouncementFilter = filter;
+                admin.renderAnnouncements();
+            },
+            renderAnnouncements: () => {
+                const container = document.getElementById('admin-announcements-list');
+                let filtered = store.announcements.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                
+                if (admin.currentAnnouncementFilter !== 'all') {
+                    filtered = filtered.filter(a => a.tag === admin.currentAnnouncementFilter);
+                }
+                
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="text-gray-500 text-center py-10">No announcements found</div>';
+                    return;
+                }
+                
+                container.innerHTML = filtered.map(a => `
+                    <div class="bg-white rounded-lg shadow-sm p-4 border-l-4 ${a.active ? 'border-green-500' : 'border-gray-300'}">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="status-badge ${ui.getTagClass(a.tag)} text-xs">
+                                        <i class="fas ${ui.getTagIcon(a.tag)} mr-1"></i> ${a.tag}
+                                    </span>
+                                    ${a.featured ? '<span class="bg-[#febd69] text-xs px-2 py-1 rounded font-bold"><i class="fas fa-star mr-1"></i>Featured</span>' : ''}
+                                    ${!a.active ? '<span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded font-bold">Inactive</span>' : ''}
+                                </div>
+                                <h4 class="font-bold text-lg mb-1">${a.title}</h4>
+                                <p class="text-gray-600 text-sm line-clamp-2 mb-2">${a.content}</p>
+                                <div class="text-xs text-gray-400">
+                                    Created: ${new Date(a.createdAt).toLocaleDateString()}
+                                    ${a.updatedAt ? `• Updated: ${new Date(a.updatedAt).toLocaleDateString()}` : ''}
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2 ml-4">
+                                <button onclick="admin.openAnnouncementModal(${a.id})" class="text-blue-600 hover:bg-blue-50 p-2 rounded" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="admin.toggleAnnouncementActive(${a.id})" class="${a.active ? 'text-green-600 hover:bg-green-50' : 'text-gray-400 hover:bg-gray-50'} p-2 rounded" title="${a.active ? 'Deactivate' : 'Activate'}">
+                                    <i class="fas fa-${a.active ? 'check-circle' : 'circle'}"></i>
+                                </button>
+                                <button onclick="admin.deleteAnnouncement(${a.id})" class="text-red-600 hover:bg-red-50 p-2 rounded" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        ${a.image ? `
+                            <div class="mt-3 h-32 overflow-hidden rounded">
+                                <img src="${a.image}" class="w-full h-full object-cover">
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            },
+            toggleAnnouncementActive: (id) => {
+                const idx = store.announcements.findIndex(a => a.id === id);
+                store.announcements[idx].active = !store.announcements[idx].active;
+                localStorage.setItem('rc2_announcements', JSON.stringify(store.announcements));
+                admin.renderAnnouncements();
+                ui.toast(store.announcements[idx].active ? 'Announcement activated' : 'Announcement deactivated', 'success');
+            },
+            deleteAnnouncement: (id) => {
+                if (!confirm('Delete this announcement permanently?')) return;
+                store.announcements = store.announcements.filter(a => a.id !== id);
+                localStorage.setItem('rc2_announcements', JSON.stringify(store.announcements));
+                admin.renderAnnouncements();
+                ui.toast('Announcement deleted', 'success');
+            },
+            renderNegotiations: () => {
+                const container = document.getElementById('admin-negotiations-list');
+                const pending = store.negotiations.filter(n => n.status === 'Pending');
+                
+                container.innerHTML = pending.length ? pending.map(n => `
+                    <div class="bg-white rounded-lg shadow-sm p-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-bold">${n.userName}</p>
+                                <p class="text-gray-500 text-sm">${n.productName}</p>
+                                <p class="text-[#b12704] font-bold">Proposed: ${ui.formatMoney(n.proposedPrice)}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="admin.replyNegotiation(${n.id}, 'Approved')" class="bg-green-500 text-white px-3 py-1 rounded text-sm">Approve</button>
+                                <button onclick="admin.replyNegotiation(${n.id}, 'Rejected')" class="bg-red-500 text-white px-3 py-1 rounded text-sm">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('') : '<div class="text-gray-500 text-center py-10">No pending negotiations</div>';
+            },
+            replyNegotiation: (id, decision) => {
+                const idx = store.negotiations.findIndex(n => n.id === id);
+                store.negotiations[idx].status = decision;
+                localStorage.setItem('rc2_negotiations', JSON.stringify(store.negotiations));
+                
+                // Notify user
+                const n = store.negotiations[idx];
+                store.chats.push({
+                    userId: n.userId,
+                    message: `[PRICE NEGOTIATION] Your offer of ${ui.formatMoney(n.proposedPrice)} for ${n.productName} has been ${decision.toLowerCase()}.`,
+                    isAdmin: true,
+                    time: new Date().toISOString()
+                });
+                localStorage.setItem('rc2_chats', JSON.stringify(store.chats));
+                
+                ui.toast(`Negotiation ${decision.toLowerCase()}`, 'success');
+                admin.renderNegotiations();
+            },
+            renderResets: () => {
+                const container = document.getElementById('admin-resets-list');
+                const pending = store.resetRequests.filter(r => r.status === 'Pending');
+                
+                container.innerHTML = pending.length ? pending.map(r => `
+                    <div class="bg-white rounded-lg shadow-sm p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold">${r.username}</p>
+                            <p class="text-gray-500 text-sm">${r.email}</p>
+                            <p class="text-xs text-gray-400">${r.time}</p>
+                        </div>
+                        <button onclick="admin.generateResetCode(${r.id})" class="btn-amazon px-4 py-2 text-sm">Generate Code</button>
+                    </div>
+                `).join('') : '<div class="text-gray-500 text-center py-10">No pending reset requests</div>';
+            },
+            generateResetCode: (id) => {
+                const req = store.resetRequests.find(r => r.id === id);
+                const code = Math.random().toString(36).substr(2, 8).toUpperCase();
+                
+                req.status = 'Approved';
+                req.code = code;
+                localStorage.setItem('rc2_resets', JSON.stringify(store.resetRequests));
+                
+                alert(`RESET CODE for ${req.username}:\n\n${code}\n\nCopy this and send via email.`);
+                admin.renderResets();
+            },
+            renderSupport: () => {
+                // Get unique users with chats
+                const userIds = [...new Set(store.chats.map(c => c.userId))];
+                const users = userIds.map(id => store.users.find(u => u.id === id)).filter(Boolean);
+                
+                document.getElementById('admin-chat-users').innerHTML = users.map(u => `
+                    <div class="p-3 border-b cursor-pointer hover:bg-gray-50 ${admin.currentChatUser === u.id ? 'bg-gray-100' : ''}" onclick="admin.selectChatUser(${u.id})">
+                        <p class="font-bold text-sm">${u.name}</p>
+                        <p class="text-xs text-gray-500">${u.email}</p>
+                    </div>
+                `).join('');
+                
+                if (admin.currentChatUser) {
+                    admin.loadAdminChat();
+                }
+            },
+            selectChatUser: (userId) => {
+                admin.currentChatUser = userId;
+                const user = store.users.find(u => u.id === userId);
+                document.getElementById('admin-chat-header').innerText = `Chat with ${user.name}`;
+                admin.renderSupport();
+                admin.loadAdminChat();
+            },
+            loadAdminChat: () => {
+                const msgs = store.chats.filter(c => c.userId === admin.currentChatUser);
+                document.getElementById('admin-chat-messages').innerHTML = msgs.map(m => `
+                    <div class="mb-2 ${m.isAdmin ? 'text-right' : ''}">
+                        <div class="inline-block p-2 rounded-lg ${m.isAdmin ? 'bg-[#232f3e] text-white' : 'bg-gray-200'} max-w-[70%]">
+                            ${m.message}
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('admin-chat-messages').scrollTop = document.getElementById('admin-chat-messages').scrollHeight;
+            },
+            sendAdminReply: () => {
+                const input = document.getElementById('admin-chat-input');
+                const msg = input.value;
+                if (!msg || !admin.currentChatUser) return;
+                
+                store.chats.push({
+                    userId: admin.currentChatUser,
+                    message: msg,
+                    isAdmin: true,
+                    time: new Date().toISOString()
+                });
+                localStorage.setItem('rc2_chats', JSON.stringify(store.chats));
+                input.value = '';
+                admin.loadAdminChat();
+            },
+            loadSettings: () => {
+                document.getElementById('settings-bank').value = store.settings.bank;
+                document.getElementById('settings-account-name').value = store.settings.accountName;
+                document.getElementById('settings-account').value = store.settings.account;
+                document.getElementById('settings-banner').value = store.settings.banner;
+            },
+            saveSettings: () => {
+                store.settings.bank = document.getElementById('settings-bank').value;
+                store.settings.accountName = document.getElementById('settings-account-name').value;
+                store.settings.account = document.getElementById('settings-account').value;
+                store.settings.banner = document.getElementById('settings-banner').value;
+                localStorage.setItem('rc2_settings', JSON.stringify(store.settings));
+                ui.updateHeader();
+                ui.toast('Settings saved', 'success');
+            },
+            editBanner: () => {
+                router.navigate('dashboard');
+                setTimeout(() => {
+                    admin.showPasskeyModal();
+                    setTimeout(() => admin.switchTab('settings'), 100);
+                }, 100);
+            }
+        };
+
+        // Init
+        ui.updateHeader();
+        router.navigate('home');
+        
+        // Create admin if not exists
+        if (!store.users.find(u => u.email === 'admin@rejoicerc.com')) {
+            store.users.push({
+                id: 0,
+                name: 'Administrator',
+                email: 'admin@rejoicerc.com',
+                password: ADMIN_PASSWORD,
+                isAdmin: true,
+                status: 'Active',
+                role: 'Admin'
+            });
+            localStorage.setItem('rc2_users', JSON.stringify(store.users));
+        }
+    </script>
+</body>
+</html>
